@@ -1,0 +1,80 @@
+{
+  "name": "dsh-personal-knowledge",
+  "version": "0.6.0",
+  "description": "个人知识库：对话检索、MCP 来源、闲时归并、知识总览与学习记录",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.9.0 <25",
+    "dsh": "^0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./src/dsh.js",
+    "./client": "./dist/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "files": [
+    "src",
+    "dist",
+    "locale",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "docs/usage",
+    "scripts/inspect.mjs",
+    "scripts/build-client.mjs",
+    "docs/changelog",
+    "docs/issues",
+    "docs/development.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "prepack": "npm run build",
+    "pretest": "npm run build",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check src/dsh.js && node --check src/store.js && node --check src/network.js && node --check src/mcp-results.js && node --check src/source-test.js && node --check src/database.js && node --check src/settings.js && node --check src/workflow.js && node --check src/location.js && node --check src/config-remote.js && node --check src/config-wire.js && node --check src/client/page.js && node --check scripts/inspect.mjs && node --check src/answers.js && node --check src/client/index.js && node --check src/client/answer-references.js",
+    "inspect": "node scripts/inspect.mjs"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.1",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.4",
+    "@deepseek-ai/schemastery": "~3.20.1"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.1",
+    "@deepseek-ai/dsh-api-gateway": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-api-remote-access": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-scope": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-skill": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-system-prompt": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-tool-web": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-typert-registry": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-web": "0.3.0-rc.4",
+    "@deepseek-ai/schemastery": "3.20.1",
+    "esbuild": "0.25.12",
+    "jsdom": "27.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "dependencies": {
+    "zod": "4.6.6"
+  }
+}
